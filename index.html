@@ -297,6 +297,47 @@
       });
     }
     buatKendaraan();
+
+    // Daftar teman-teman ORIGIN KIDS
+    const temanTeman = [
+      ["🧒", "Zapran"], ["👧", "Zipa"], ["👧", "Moza"],
+      ["👧", "Cyla"], ["👦", "Baim"], ["👦", "Maul"], ["👧", "Vira"]
+    ];
+
+    function bicaraSuaraAnak(teks) {
+      if (!("speechSynthesis" in window)) {
+        document.getElementById("namaTeman").textContent =
+          "Suara tidak didukung di browser ini.";
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const ucapan = new SpeechSynthesisUtterance(teks);
+      ucapan.lang = "id-ID";
+      ucapan.rate = 0.88;
+      ucapan.pitch = 1.5;
+      window.speechSynthesis.speak(ucapan);
+    }
+
+    function buatTeman() {
+      const grid = document.getElementById("temanGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      temanTeman.forEach(([gambar, nama]) => {
+        const tombol = document.createElement("button");
+        tombol.className = "tile";
+        tombol.type = "button";
+        tombol.innerHTML = gambar + "<small>" + nama + "</small>";
+        tombol.setAttribute("aria-label", nama);
+        tombol.addEventListener("click", () => {
+          document.getElementById("gambarTeman").textContent = gambar;
+          document.getElementById("namaTeman").textContent = nama;
+          bicaraSuaraAnak(nama);
+        });
+        grid.appendChild(tombol);
+      });
+    }
+    buatTeman();
+
   </script>
 </body>
 </html>

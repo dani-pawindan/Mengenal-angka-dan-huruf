@@ -60,6 +60,42 @@
       margin-top: 8px;
     }
     footer { text-align: center; padding: 16px; font-size: 13px; color: #566; }
+
+
+    .vehicle-picture.train-picture {
+      display:flex; justify-content:center; align-items:center; gap:0;
+      white-space:nowrap; font-size:31px; letter-spacing:-5px;
+      animation: train-slide 2.8s ease-in-out infinite;
+    }
+    .train-picture span { display:inline-block; }
+    .vehicle-picture.excavator-picture {
+      display:block; font-size:42px; line-height:1.15;
+      animation: excavator-work 1.6s ease-in-out infinite;
+    }
+    .project-scene {
+      margin:5px auto 0; padding:5px 3px 2px; width:90%;
+      border-radius:12px; background:linear-gradient(#cceeff 0 48%,#d9ad68 48% 100%);
+      font-size:14px; letter-spacing:1px;
+    }
+    @keyframes train-slide {
+      0%,100% { transform:translateX(-3px); }
+      50% { transform:translateX(3px); }
+    }
+    @keyframes excavator-work {
+      0%,100% { transform:rotate(-3deg) translateY(0); }
+      50% { transform:rotate(4deg) translateY(-3px); }
+    }
+
+    .vehicle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .vehicle-card{border:0;border-radius:20px;padding:12px 6px;min-height:112px;background:#f0f8ff;box-shadow:0 5px 0 rgba(0,0,0,.10);cursor:pointer;color:#26334a;font-weight:900}
+    .vehicle-card:nth-child(3n+2){background:#fff3d8}
+    .vehicle-card:nth-child(3n){background:#f2e8ff}
+    .vehicle-picture{display:block;font-size:48px;line-height:1.2;animation:vehicle-bob 1.8s ease-in-out infinite;transform-origin:center bottom}
+    .vehicle-card:nth-child(even) .vehicle-picture{animation-delay:.35s}
+    .vehicle-card:active{transform:translateY(4px)}
+    @keyframes vehicle-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+    @media(max-width:430px){.vehicle-grid{gap:8px}.vehicle-card{min-height:100px}.vehicle-picture{font-size:42px}}
+
     @media (max-width: 430px) {
       .grid { gap: 8px; }
       .tile { min-height: 78px; border-radius: 15px; }
@@ -104,6 +140,17 @@
       <div class="result" aria-live="polite">
         <div class="big" id="namaKarakter">👋</div>
         <p id="sapaKarakter">Ayo berkenalan!</p>
+      </div>
+    </section>
+
+
+    <section class="panel" style="margin-top:20px">
+      <h2>Kenali Kendaraan</h2>
+      <p style="text-align:center;margin-top:-5px">Tekan gambar kendaraan untuk mendengar namanya.</p>
+      <div class="vehicle-grid" id="kendaraanGrid"></div>
+      <div class="result" aria-live="polite">
+        <div class="big" id="gambarKendaraan">🚜</div>
+        <p id="namaKendaraan">Pilih kendaraan.</p>
       </div>
     </section>
 
@@ -210,6 +257,36 @@
       });
     }
     buatKarakter();
+
+    const kendaraan = [
+      ["🚜","Ekskavator"],["✈️","Pesawat terbang"],["🏍️","Motor"],
+      ["🚗","Mobil"],["🚢","Kapal laut"],["🛺","Becak"],
+      ["🚲","Sepeda"],["🚆","Kereta api"],["🚌","Bus"]
+    ];
+
+    function buatKendaraan() {
+      const grid = document.getElementById("kendaraanGrid");
+      kendaraan.forEach(([gambar,nama]) => {
+        const tombol = document.createElement("button");
+        tombol.className = "vehicle-card";
+        if (nama === "Kereta api") {
+          tombol.innerHTML = '<span class="vehicle-picture train-picture"><span>🚂</span><span>🚃</span><span>🚃</span><span>🚃</span></span><span>' + nama + '</span>';
+        } else if (nama === "Ekskavator") {
+          tombol.innerHTML = '<span class="vehicle-picture excavator-picture">🚜</span><span>' + nama + '</span><div class="project-scene">🚧 🪨 🟫 🪨</div>';
+        } else {
+          tombol.innerHTML = '<span class="vehicle-picture">' + gambar +
+            '</span><span>' + nama + '</span>';
+        }
+        tombol.setAttribute("aria-label", nama);
+        tombol.addEventListener("click", () => {
+          document.getElementById("gambarKendaraan").textContent = gambar;
+          document.getElementById("namaKendaraan").textContent = nama;
+          bicara(nama + ".");
+        });
+        grid.appendChild(tombol);
+      });
+    }
+    buatKendaraan();
   </script>
 </body>
 </html>

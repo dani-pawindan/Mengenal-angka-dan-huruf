@@ -156,6 +156,12 @@
     @media(max-width:360px){.dashboard-stage{grid-template-columns:44px 1fr 44px}.character-art{font-size:40px}.character-name{font-size:7px}.dashboard-card{min-height:78px}.dashboard-menu{gap:3px}.dashboard-card b{font-size:8px}}
 
 .lesson-tabs{display:none}
+
+    .card-rainbow{background:linear-gradient(145deg,#ff83bd,#8754dc)}
+    .color-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:108px;border:0;border-radius:18px;background:#fff;box-shadow:0 5px 0 #0002;color:#26334a;font-weight:900;cursor:pointer}
+    .color-swatch{width:58px;height:58px;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 7px #0003;display:block}
+    .color-tile:active{transform:translateY(3px)}
+
   </style>
 </head>
 <body>
@@ -189,9 +195,11 @@
           <button class="dashboard-card card-purple" onclick="bukaBagian('huruf')"><span class="card-art">🔤</span><b>Belajar<br>Huruf</b></button>
           <button class="dashboard-card card-yellow" onclick="bukaBagian('huruf','angka')"><span class="card-art">🔢</span><b>Belajar<br>Angka</b></button>
           <button class="dashboard-card card-green" onclick="bukaBagian('binatang')"><span class="card-art">🐱🐘🐔</span><b>Mengenal<br>Binatang</b></button>
+          <button class="dashboard-card card-rainbow" onclick="bukaBagian('warna')"><span class="card-art">🎨</span><b>Mengenal<br>Warna</b></button>
           <button class="dashboard-card card-blue" onclick="bukaBagian('buah')"><span class="card-art">🍌🍎🥕</span><b>Buah &amp;<br>Sayuran</b></button>
           <button class="dashboard-card card-pink" onclick="bukaBagian('kendaraan')"><span class="card-art">🚗🏍️🚆</span><b>Kendaraan</b></button>
           <button class="dashboard-card card-cyan" onclick="bukaBagian('keluarga')"><span class="card-art">👨‍👩‍👧</span><b>Keluarga<br>dan Teman</b></button>
+          <button class="dashboard-card card-orange" onclick="bukaBagian('teman')"><span class="card-art">🧒👻🤡</span><b>Teman &amp;<br>Tokoh</b></button>
           <button class="dashboard-card card-orange" onclick="bukaBagian('permainan')"><span class="card-art">🎮</span><b>Permainan<br>Edukatif</b></button>
         </div>
         <div class="side-character ghost-character"><div class="character-art">👻</div><div class="character-name">Hantu Merah</div></div>
@@ -223,6 +231,7 @@
     <section class="panel lesson-section" id="bagian-keluarga" style="margin-top:20px">
       <div class="section-top"><button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button></div>
       <h2>Kenalan dengan Keluarga!</h2>
+      <div style="text-align:center;margin:10px 0 14px"><button class="back-button" onclick="bukaBagian('teman')">Lihat Teman dan Tokoh →</button></div>
       <p style="text-align:center;margin-top:-5px">Tekan gambar untuk mendengar nama mereka.</p>
       <div class="grid" id="karakterGrid"></div>
       <div class="result" aria-live="polite">
@@ -246,8 +255,9 @@
 
     <section class="panel lesson-section" id="bagian-teman" style="margin-top:20px">
       <div class="section-top"><button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button></div>
-      <h2>Kenali Teman-Teman</h2>
-      <p style="text-align:center;margin-top:-5px">Tekan nama teman untuk mendengarkan suaranya.</p>
+      <h2>Kenali Teman dan Tokoh</h2>
+      <div style="text-align:center;margin:10px 0 14px"><button class="back-button" onclick="bukaBagian('keluarga')">← Kembali ke Keluarga</button></div>
+      <p style="text-align:center;margin-top:-5px">Tekan nama untuk mendengarkan penyebutannya.</p>
       <div class="grid" id="temanGrid"></div>
       <div class="result" aria-live="polite">
         <div class="big" id="gambarTeman">🧒</div>
@@ -292,6 +302,18 @@
         <button class="tile" onclick="mainHitung()">⭐<small>Hitung Benda</small></button>
       </div>
       <div class="result"><div class="big" id="gameVisual">⭐</div><p id="gameTeks">Ayo bermain sambil belajar!</p></div>
+    </section>
+
+
+    <section class="panel lesson-section" id="bagian-warna" style="margin-top:20px">
+      <div class="section-top"><button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button></div>
+      <h2>Mengenal Warna</h2>
+      <p style="text-align:center">Tekan lingkaran warna untuk mendengar namanya.</p>
+      <div class="grid" id="warnaGrid"></div>
+      <div class="result" aria-live="polite">
+        <div class="big" id="contohWarna" style="font-size:76px;color:#e53935">🔴</div>
+        <p id="namaWarna">Pilih warna.</p>
+      </div>
     </section>
 
   <footer>ORIGIN KIDS • Belajar sambil bermain ❤️</footer>
@@ -432,7 +454,8 @@
     // Daftar teman-teman ORIGIN KIDS
     const temanTeman = [
       ["🧒", "Zapran"], ["👧", "Zipa"], ["👧", "Moza"],
-      ["👧", "Cyla"], ["👦", "Baim"], ["👦", "Maul"], ["👧", "Vira"]
+      ["👧", "Cyla"], ["👧", "Vira"], ["👦", "Baim"],
+      ["👦", "Ma'ul"], ["👻", "Hantu Merah"], ["🤡", "Badut Timo"]
     ];
 
     function bicaraSuaraAnak(teks) {
@@ -529,6 +552,34 @@
     function mainHitung(){const n=Math.floor(Math.random()*5)+1;document.getElementById("gameVisual").textContent="⭐".repeat(n);document.getElementById("gameTeks").textContent="Ada "+n+" bintang. Ayo hitung!";if(suaraAktif)bicara("Ada "+n+" bintang");}
 
 
+
+    const daftarWarna = [
+      ["Merah","#e53935","🔴"],["Biru","#2585df","🔵"],
+      ["Kuning","#ffd629","🟡"],["Hijau","#35a853","🟢"],
+      ["Oranye","#f28c28","🟠"],["Ungu","#8e55c9","🟣"],
+      ["Merah muda","#f28ab2","🩷"],["Cokelat","#8b5a2b","🟤"],
+      ["Hitam","#222222","⚫"],["Putih","#ffffff","⚪"],
+      ["Abu-abu","#9e9e9e","🩶"]
+    ];
+    function buatWarna(){
+      const grid=document.getElementById("warnaGrid");
+      if(!grid || grid.children.length) return;
+      daftarWarna.forEach(([nama,kode,emoji])=>{
+        const tombol=document.createElement("button");
+        tombol.type="button";
+        tombol.className="color-tile";
+        tombol.innerHTML='<span class="color-swatch" style="background:'+kode+'"></span><span>'+nama+'</span>';
+        tombol.setAttribute("aria-label","Warna "+nama);
+        tombol.addEventListener("click",()=>{
+          document.getElementById("contohWarna").textContent=emoji;
+          document.getElementById("contohWarna").style.color=kode;
+          document.getElementById("namaWarna").textContent="Warna "+nama;
+          if(suaraAktif) bicara(nama+".");
+        });
+        grid.appendChild(tombol);
+      });
+    }
+
     function tampilkanMenu(){
       document.getElementById("menuUtama").style.display="block";
       document.querySelectorAll(".lesson-section").forEach(el=>el.style.display="none");
@@ -543,6 +594,7 @@
       if(bagian)bagian.style.display="block";
       if(nama==="huruf")pilihMode(modeAwal==="angka"?"angka":"huruf");
       if(nama==="buah")buatBuah();
+      if(nama==="warna")buatWarna();
       window.scrollTo({top:0,behavior:"smooth"});
     }
     tampilkanMenu();

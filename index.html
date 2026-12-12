@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffcf4a">
   <meta name="description" content="Aplikasi belajar anak mengenal huruf, angka, keluarga, teman, dan kendaraan.">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192%20(4).png">
   <meta name="theme-color" content="#ffcf4a">
   <title>ORIGIN KIDS - Belajar Huruf dan Angka</title>
   <style>
@@ -598,7 +598,20 @@
       window.scrollTo({top:0,behavior:"smooth"});
     }
     tampilkanMenu();
+  </script>
+</body>
+  </script>
 
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .then(() => console.log("ORIGIN KIDS siap"))
+          .catch(error => console.error(error));
+      });
+    }
   </script>
 </body>
 </html>
+
+

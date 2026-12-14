@@ -3,182 +3,373 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffcf4a">
-  <meta name="description" content="Aplikasi belajar anak mengenal huruf, angka, keluarga, teman, dan kendaraan.">
+  <meta name="theme-color" content="#68cfff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ORIGIN KIDS">
+  <meta name="description" content="Aplikasi belajar anak mengenal huruf, angka, warna, binatang, buah, kendaraan, keluarga, teman, dan main piano.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icon-192%20(4).png">
-  <meta name="theme-color" content="#ffcf4a">
-  <title>ORIGIN KIDS - Belajar Huruf dan Angka</title>
+  <title>ORIGIN KIDS - Belajar Sambil Bermain</title>
   <style>
     * { box-sizing: border-box; }
     body {
-      margin: 0; font-family: "Trebuchet MS", Arial, sans-serif;
-      background: linear-gradient(135deg, #fff4bd, #ffd9e8, #d8f2ff);
-      color: #26334a; min-height: 100vh;
+      margin: 0;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      background: linear-gradient(180deg, #68cfff 0%, #b9edff 38%, #8bd65d 74%, #4ba83d 100%);
+      background-attachment: fixed;
+      color: #26334a;
+      min-height: 100vh;
     }
-    header { text-align: center; padding: 24px 14px 12px; }
-    header h1 { margin: 0; color: #ff6b6b; font-size: clamp(30px, 8vw, 46px); text-shadow: 2px 3px #fff; }
-    header p { margin: 8px 0 0; font-weight: 700; }
-    main { width: min(920px, 94%); margin: 0 auto 30px; }
-    .welcome {
-      background: #fff; border-radius: 24px; padding: 18px; text-align: center;
-      box-shadow: 0 6px 0 #e9d9bd; margin: 12px 0 20px;
+
+    main {
+      width: min(1180px, 96%);
+      margin: 0 auto 24px;
     }
-    .welcome .mascot { font-size: 52px; }
-    .welcome h2 { margin: 4px 0 8px; color: #4056a1; }
-    .tabs { display: flex; gap: 10px; margin-bottom: 16px; }
+
+    /* TABS HURUF & ANGKA */
+    .tabs { display: none; gap: 10px; margin: 12px 0 16px; }
     .tab {
       flex: 1; border: 0; border-radius: 18px; padding: 14px 8px;
       font-size: 18px; font-weight: 800; color: #fff; cursor: pointer;
-      box-shadow: 0 5px 0 rgba(0,0,0,.12);
+      box-shadow: 0 5px 0 rgba(0,0,0,.15);
     }
     .tab.huruf { background: #4b9fe1; }
     .tab.angka { background: #ff9f43; }
     .tab.active { outline: 4px solid #fff; transform: translateY(-2px); }
+
+    /* PANEL PELAJARAN */
     .panel {
-      background: rgba(255,255,255,.92); padding: 18px; border-radius: 24px;
-      box-shadow: 0 7px 0 rgba(92,105,130,.15);
+      background: rgba(255, 255, 255, .95);
+      padding: 18px;
+      border-radius: 24px;
+      box-shadow: 0 7px 0 rgba(45, 90, 60, .2);
+      margin-top: 14px;
     }
-    .panel h2 { text-align: center; margin: 0 0 14px; }
+    .panel h2 { text-align: center; margin: 0 0 12px; color: #2d4373; }
     .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
     .tile {
       min-height: 94px; border: 0; border-radius: 20px; cursor: pointer;
       font-size: clamp(30px, 7vw, 43px); font-weight: 900; color: #fff;
       box-shadow: 0 5px 0 rgba(0,0,0,.13); position: relative;
+      transition: transform 0.1s;
     }
-    .tile small { display: block; font-size: 12px; font-weight: 700; margin-top: 2px; }
+    .tile small { display: block; font-size: 13px; font-weight: 700; margin-top: 3px; }
     .tile:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,.13); }
     .tile:nth-child(4n+1) { background: #ff6b6b; }
     .tile:nth-child(4n+2) { background: #4b9fe1; }
     .tile:nth-child(4n+3) { background: #45bd91; }
     .tile:nth-child(4n+4) { background: #a477d5; }
+
     .result {
       margin-top: 18px; background: #fff4bd; border: 3px dashed #ffc34d;
       border-radius: 20px; padding: 16px; text-align: center; min-height: 112px;
     }
-    .result .big { font-size: 42px; font-weight: 900; color: #f07836; }
-    .result p { margin: 5px 0; font-size: 18px; font-weight: 800; }
+    .result .big { font-size: 44px; font-weight: 900; color: #f07836; }
+    .result p { margin: 6px 0; font-size: 18px; font-weight: 800; }
     .action {
       border: 0; background: #ffbd3f; color: #573900; border-radius: 16px;
       padding: 12px 18px; font-size: 16px; font-weight: 800; cursor: pointer;
-      margin-top: 8px;
+      margin-top: 8px; box-shadow: 0 4px 0 #d99b26;
     }
-    footer { text-align: center; padding: 16px; font-size: 13px; color: #566; }
+    .action:active { transform: translateY(3px); }
 
+    /* KENDARAAN */
+    .vehicle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .vehicle-card {
+      border: 0; border-radius: 20px; padding: 12px 6px; min-height: 112px;
+      background: #f0f8ff; box-shadow: 0 5px 0 rgba(0,0,0,.10);
+      cursor: pointer; color: #26334a; font-weight: 900; font-size: 15px;
+    }
+    .vehicle-card:nth-child(3n+2) { background: #fff3d8; }
+    .vehicle-card:nth-child(3n) { background: #f2e8ff; }
+    .vehicle-picture {
+      display: block; font-size: 48px; line-height: 1.2;
+      animation: vehicle-bob 1.8s ease-in-out infinite; transform-origin: center bottom;
+    }
+    .vehicle-card:nth-child(even) .vehicle-picture { animation-delay: .35s; }
+    .vehicle-card:active { transform: translateY(4px); }
 
     .vehicle-picture.train-picture {
-      display:flex; justify-content:center; align-items:center; gap:0;
-      white-space:nowrap; font-size:31px; letter-spacing:-5px;
+      display: flex; justify-content: center; align-items: center; gap: 0;
+      white-space: nowrap; font-size: 30px; letter-spacing: -5px;
       animation: train-slide 2.8s ease-in-out infinite;
     }
-    .train-picture span { display:inline-block; }
+    .train-picture span { display: inline-block; }
     .vehicle-picture.excavator-picture {
-      display:block; font-size:42px; line-height:1.15;
+      display: block; font-size: 42px; line-height: 1.15;
       animation: excavator-work 1.6s ease-in-out infinite;
     }
     .project-scene {
-      margin:5px auto 0; padding:5px 3px 2px; width:90%;
-      border-radius:12px; background:linear-gradient(#cceeff 0 48%,#d9ad68 48% 100%);
-      font-size:14px; letter-spacing:1px;
-    }
-    @keyframes train-slide {
-      0%,100% { transform:translateX(-3px); }
-      50% { transform:translateX(3px); }
-    }
-    @keyframes excavator-work {
-      0%,100% { transform:rotate(-3deg) translateY(0); }
-      50% { transform:rotate(4deg) translateY(-3px); }
+      margin: 5px auto 0; padding: 4px 3px 2px; width: 90%;
+      border-radius: 12px; background: linear-gradient(#cceeff 0 48%, #d9ad68 48% 100%);
+      font-size: 13px; letter-spacing: 1px;
     }
 
-    .vehicle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-    .vehicle-card{border:0;border-radius:20px;padding:12px 6px;min-height:112px;background:#f0f8ff;box-shadow:0 5px 0 rgba(0,0,0,.10);cursor:pointer;color:#26334a;font-weight:900}
-    .vehicle-card:nth-child(3n+2){background:#fff3d8}
-    .vehicle-card:nth-child(3n){background:#f2e8ff}
-    .vehicle-picture{display:block;font-size:48px;line-height:1.2;animation:vehicle-bob 1.8s ease-in-out infinite;transform-origin:center bottom}
-    .vehicle-card:nth-child(even) .vehicle-picture{animation-delay:.35s}
-    .vehicle-card:active{transform:translateY(4px)}
-    @keyframes vehicle-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
-    @media(max-width:430px){.vehicle-grid{gap:8px}.vehicle-card{min-height:100px}.vehicle-picture{font-size:42px}}
+    @keyframes train-slide { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+    @keyframes excavator-work { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-3px); } }
+    @keyframes vehicle-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
 
-    @media (max-width: 430px) {
+    /* WARNA */
+    .color-tile {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; min-height: 108px; border: 0; border-radius: 18px; background: #fff;
+      box-shadow: 0 5px 0 rgba(0,0,0,.12); color: #26334a; font-weight: 900; cursor: pointer;
+    }
+    .color-swatch {
+      width: 58px; height: 58px; border-radius: 50%;
+      border: 4px solid #fff; box-shadow: 0 2px 7px rgba(0,0,0,.25); display: block;
+    }
+    .color-tile:active { transform: translateY(3px); }
+
+    /* PIANO ANAK */
+    .piano-songs {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      margin-bottom: 14px;
+    }
+    .song-btn {
+      border: 0; border-radius: 14px; padding: 9px 14px;
+      background: #4b9fe1; color: #fff; font-weight: 800; font-size: 13px;
+      box-shadow: 0 4px 0 #2e6fa3; cursor: pointer;
+    }
+    .song-btn:nth-child(2) { background: #45bd91; box-shadow: 0 4px 0 #288563; }
+    .song-btn:nth-child(3) { background: #a477d5; box-shadow: 0 4px 0 #6f489c; }
+    .song-btn.stop-btn { background: #ff6b6b; box-shadow: 0 4px 0 #b83b3b; }
+    .song-btn:active { transform: translateY(3px); }
+
+    .piano-body {
+      background: #2c3545;
+      padding: 16px 10px 14px;
+      border-radius: 22px;
+      box-shadow: 0 8px 0 #1b222e;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .piano-keys {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+      height: 210px;
+    }
+    .piano-key {
+      position: relative;
+      border: 0;
+      border-radius: 0 0 16px 16px;
+      color: #fff;
+      font-weight: 900;
+      font-size: clamp(13px, 2.8vw, 18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 14px;
+      gap: 4px;
+      cursor: pointer;
+      box-shadow: 0 7px 0 rgba(0,0,0,.35), inset 0 3px 6px rgba(255,255,255,.45);
+      transition: transform 0.08s, filter 0.08s;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .piano-key span {
+      font-size: 11px;
+      background: rgba(0,0,0,.22);
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+    .piano-key.pressed, .piano-key:active {
+      transform: translateY(6px);
+      box-shadow: 0 1px 0 rgba(0,0,0,.35);
+      filter: brightness(1.15);
+    }
+    .key-do  { background: linear-gradient(180deg, #ff7676, #e03c3c); }
+    .key-re  { background: linear-gradient(180deg, #ffad42, #e67e00); }
+    .key-mi  { background: linear-gradient(180deg, #ffe047, #d9aa00); color: #4d3800; }
+    .key-fa  { background: linear-gradient(180deg, #5cd669, #249e33); }
+    .key-sol { background: linear-gradient(180deg, #47d1d1, #158f8f); }
+    .key-la  { background: linear-gradient(180deg, #54a8ff, #1f6ec4); }
+    .key-si  { background: linear-gradient(180deg, #b07aff, #7339cc); }
+    .key-do2 { background: linear-gradient(180deg, #ff78c4, #cc2983); }
+
+    .black-keys-deco {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 46%;
+      pointer-events: none;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+    }
+    .black-key-slot { position: relative; }
+    .black-key-cap {
+      position: absolute;
+      right: -24%;
+      top: 0;
+      width: 48%;
+      height: 100%;
+      background: linear-gradient(180deg, #333, #111);
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 4px 0 #000;
+      z-index: 2;
+    }
+
+    /* NAVIGASI KEMBALI */
+    .lesson-section { display: none; }
+    .section-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .back-button {
+      border: 0; background: #e8f1ff; color: #315b91;
+      border-radius: 14px; padding: 10px 14px; font-weight: 800; font-size: 14px; cursor: pointer;
+    }
+
+    /* DASHBOARD UTAMA */
+    .game-dashboard {
+      position: relative; overflow: hidden; min-height: calc(100vh - 54px);
+      margin: 10px auto 14px; padding: 14px 10px 0;
+      border: 4px solid #fff; border-radius: 28px;
+      background: linear-gradient(180deg, #65caff 0%, #b8eaff 42%, #8bd65d 74%, #4ba83d 100%);
+      box-shadow: 0 8px 0 #347c48;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .dashboard-top {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 48px 48px 1fr 68px;
+      gap: 6px; align-items: start; max-width: 900px; width: 100%; margin: 0 auto 12px;
+    }
+    .round-control {
+      width: 45px; height: 45px; border: 3px solid white; border-radius: 50%;
+      background: linear-gradient(#fff, #bde5ff); font-size: 22px;
+      box-shadow: 0 4px 0 #3476a9; cursor: pointer;
+    }
+    .sound-control { background: linear-gradient(#ffe28a, #f78c18); }
+    .brand { text-align: center; min-width: 0; }
+    .brand-title {
+      display: inline-block; padding: 2px 12px; border: 4px solid white; border-radius: 20px;
+      background: linear-gradient(90deg, #ffb51c, #ff5c42, #a348d6, #168fe2);
+      color: white; font-size: clamp(26px, 6.5vw, 52px); font-weight: 900; line-height: 1.1;
+      letter-spacing: -1px;
+      text-shadow: 2px 4px #173e80, -1px -1px #173e80, 1px -1px #173e80;
+      box-shadow: 0 5px #173e80;
+    }
+    .brand-ribbon {
+      display: inline-block; margin-top: 6px; padding: 4px 12px;
+      border: 3px solid white; border-radius: 18px; background: #1755a8;
+      color: white; font-size: clamp(11px, 2.6vw, 17px); font-weight: 900;
+    }
+    .achievement-control {
+      border: 3px solid white; border-radius: 14px;
+      background: linear-gradient(#ffed65, #e69b11); color: #663600;
+      padding: 4px; box-shadow: 0 4px #9b6712; cursor: pointer;
+    }
+    .achievement-control span { display: block; font-size: 24px; }
+    .achievement-control small { font-size: 10px; font-weight: 900; display: block; }
+
+    .dashboard-stage {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: minmax(58px, 16%) 1fr minmax(58px, 16%);
+      gap: 6px; align-items: center; max-width: 1000px; width: 100%; margin: 6px auto 0;
+    }
+    .side-character { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; }
+    .character-art {
+      font-size: clamp(48px, 10vw, 110px);
+      filter: drop-shadow(0 5px 3px rgba(0,0,0,.2));
+      animation: mascot-bob 2.2s ease-in-out infinite;
+    }
+    .ghost-character .character-art { filter: drop-shadow(0 0 9px #ff2929); }
+    .character-name {
+      padding: 5px 8px; border: 3px solid white; border-radius: 20px;
+      background: #d51e2c; color: white; font-weight: 900;
+      font-size: clamp(9px, 2.2vw, 15px); text-align: center;
+      box-shadow: 0 4px #8c1c26; white-space: nowrap;
+    }
+
+    .dashboard-menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .dashboard-card {
+      min-height: 112px; padding: 8px 4px; border: 4px solid white; border-radius: 22px;
+      color: white; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      gap: 4px; font-family: inherit; font-weight: 900; text-align: center;
+      text-shadow: 1px 2px rgba(0,0,0,.45);
+      box-shadow: 0 6px rgba(24, 62, 93, .35), inset 0 3px 5px rgba(255,255,255,.5);
+      cursor: pointer;
+    }
+    .dashboard-card:active { transform: translateY(4px); box-shadow: 0 2px rgba(24, 62, 93, .35); }
+    .card-art { font-size: clamp(26px, 5vw, 44px); line-height: 1.12; white-space: nowrap; }
+    .dashboard-card b { font-size: clamp(10px, 1.9vw, 16px); line-height: 1.15; }
+
+    .card-purple { background: linear-gradient(145deg, #d95bff, #7215d4); }
+    .card-yellow { background: linear-gradient(145deg, #ffdf35, #f49a00); }
+    .card-green { background: linear-gradient(145deg, #63e947, #079a42); }
+    .card-rainbow { background: linear-gradient(145deg, #ff83bd, #8754dc); }
+    .card-blue { background: linear-gradient(145deg, #49d9ff, #126cc8); }
+    .card-pink { background: linear-gradient(145deg, #ff78d5, #d72a92); }
+    .card-cyan { background: linear-gradient(145deg, #53e9ef, #1489c8); }
+    .card-orange { background: linear-gradient(145deg, #ffbd43, #e85b12); }
+    .card-red { background: linear-gradient(145deg, #ff6b6b, #c92a2a); }
+
+    @keyframes mascot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+    .dashboard-ground {
+      position: relative; z-index: 1; display: flex; justify-content: space-around; align-items: end;
+      gap: 3px; margin: 16px -10px 0; padding: 10px 0 6px;
+      border-top: 5px solid #4b9d32; background: linear-gradient(#78cb49, #429b37);
+      font-size: clamp(26px, 7vw, 56px);
+    }
+    .dashboard-ground span { filter: drop-shadow(0 3px 2px rgba(0,0,0,.2)); animation: mascot-bob 2.5s ease-in-out infinite; }
+    .dashboard-ground span:nth-child(even) { animation-delay: .4s; }
+
+    /* MODAL POPUP */
+    .dashboard-settings {
+      position: absolute; z-index: 5; left: 50%; top: 28%; transform: translateX(-50%);
+      width: min(310px, 90%); padding: 18px; border: 4px solid white; border-radius: 22px;
+      background: #fff7d6; box-shadow: 0 10px 30px rgba(20, 50, 70, .45); text-align: center;
+    }
+    .dashboard-settings button {
+      margin: 6px 4px 0; padding: 10px 14px; border: 0; border-radius: 12px;
+      background: #398ed5; color: white; font-weight: bold; cursor: pointer;
+    }
+
+    /* QUIZ OPTIONS */
+    .quiz-options {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      max-width: 420px; margin: 14px auto 4px;
+    }
+    .quiz-btn {
+      border: 0; border-radius: 16px; padding: 14px 8px;
+      font-size: 26px; font-weight: 900; color: #fff;
+      background: #4b9fe1; box-shadow: 0 4px 0 #2e6fa3; cursor: pointer;
+    }
+    .quiz-btn:active { transform: translateY(3px); }
+
+    footer { text-align: center; padding: 8px 16px 16px; font-size: 13px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+
+    @media (max-width: 600px) {
+      .game-dashboard { padding: 8px 6px 0; border-width: 3px; border-radius: 20px; }
+      .dashboard-top { grid-template-columns: 38px 38px 1fr 56px; gap: 4px; margin-bottom: 10px; }
+      .round-control { width: 36px; height: 36px; font-size: 18px; border-width: 2px; }
+      .brand-title { font-size: clamp(22px, 6.8vw, 36px); padding: 2px 8px; border-width: 3px; }
+      .brand-ribbon { font-size: 9px; padding: 3px 8px; border-width: 2px; }
+      .achievement-control span { font-size: 20px; }
+      .achievement-control small { font-size: 8px; }
+      .dashboard-stage { grid-template-columns: 52px 1fr 52px; gap: 4px; }
+      .character-art { font-size: 46px; }
+      .character-name { font-size: 8px; padding: 3px 5px; border-width: 2px; }
+      .dashboard-menu { gap: 6px; }
+      .dashboard-card { min-height: 88px; border-width: 3px; border-radius: 16px; padding: 4px 2px; }
+      .card-art { font-size: clamp(21px, 6vw, 32px); }
+      .dashboard-card b { font-size: 9.5px; }
       .grid { gap: 8px; }
       .tile { min-height: 78px; border-radius: 15px; }
       .panel { padding: 12px; }
+      .vehicle-grid { gap: 8px; }
+      .vehicle-card { min-height: 100px; }
+      .vehicle-picture { font-size: 40px; }
+      .piano-keys { height: 180px; gap: 4px; }
+      .piano-key { border-radius: 0 0 12px 12px; padding-bottom: 10px; }
     }
-
-    .home-menu{background:rgba(255,255,255,.95);padding:18px;border-radius:24px;box-shadow:0 7px 0 rgba(92,105,130,.15);margin:12px 0 20px;text-align:center}
-    .home-menu h2{margin:0 0 6px;color:#4056a1}
-    .home-menu p{margin:0 0 14px}
-    .menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .menu-card{border:0;border-radius:20px;min-height:118px;padding:12px 8px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 5px 0 rgba(0,0,0,.13);cursor:pointer;font-family:inherit}
-    .menu-card span{font-size:43px;line-height:1.1}
-    .menu-card b{font-size:15px}
-    .menu-card:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.13)}
-    .menu-purple{background:#a477d5}.menu-yellow{background:#ffb52e;color:#583900}
-    .menu-green{background:#45bd91}.menu-blue{background:#4b9fe1}
-    .menu-pink{background:#ed79b5}.menu-orange{background:#f28c45}.menu-red{background:#e75b61}
-    .lesson-section{display:none}
-    .section-top{display:flex;justify-content:flex-start;margin-bottom:10px}
-    .back-button{border:0;background:#e8f1ff;color:#315b91;border-radius:14px;padding:10px 14px;font-weight:800;font-size:14px}
-    @media(max-width:430px){.menu-grid{gap:9px}.menu-card{min-height:105px}.menu-card span{font-size:38px}.menu-card b{font-size:13px}}
-
-
-    body{background:linear-gradient(180deg,#68cfff 0%,#b9edff 38%,#8bd65d 74%,#4ba83d 100%);background-attachment:fixed}
-    header{display:none}
-    main{width:min(1180px,98%);margin:0 auto 24px}
-    .game-dashboard{position:relative;overflow:hidden;min-height:calc(100vh - 18px);margin:8px auto 20px;padding:13px 10px 0;border:4px solid #fff;border-radius:28px;background:linear-gradient(180deg,#65caff 0%,#b8eaff 42%,#8bd65d 74%,#4ba83d 100%);box-shadow:0 8px 0 #347c48}
-    .dashboard-top{position:relative;z-index:2;display:grid;grid-template-columns:48px 48px 1fr 64px;gap:5px;align-items:start;max-width:900px;margin:0 auto 15px}
-    .round-control{width:45px;height:45px;border:3px solid white;border-radius:50%;background:linear-gradient(#fff,#bde5ff);font-size:23px;box-shadow:0 4px 0 #3476a9}
-    .sound-control{background:linear-gradient(#ffe28a,#f78c18)}
-    .brand{text-align:center;min-width:0}
-    .brand-title{display:inline-block;padding:0 8px;border:4px solid white;border-radius:20px;background:linear-gradient(90deg,#ffb51c,#ff5c42,#a348d6,#168fe2);color:white;font-size:clamp(28px,7vw,56px);font-weight:1000;line-height:1.1;letter-spacing:-2px;text-shadow:2px 4px #173e80,-1px -1px #173e80,1px -1px #173e80;box-shadow:0 5px #173e80}
-    .brand-ribbon{display:inline-block;margin-top:6px;padding:4px 10px;border:3px solid white;border-radius:18px;background:#1755a8;color:white;font-size:clamp(10px,2.8vw,18px);font-weight:1000}
-    .achievement-control{border:3px solid white;border-radius:14px;background:linear-gradient(#ffed65,#e69b11);color:#663600;padding:3px;box-shadow:0 4px #9b6712}
-    .achievement-control span{display:block;font-size:27px}.achievement-control small{font-size:9px;font-weight:1000}
-    .dashboard-stage{position:relative;z-index:1;display:grid;grid-template-columns:minmax(58px,16%) 1fr minmax(58px,16%);gap:5px;align-items:center;max-width:1000px;margin:10px auto 0}
-    .side-character{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
-    .character-art{font-size:clamp(48px,10vw,115px);filter:drop-shadow(0 5px 3px #0003);animation:mascot-bob 2.2s ease-in-out infinite}
-    .ghost-character .character-art{filter:drop-shadow(0 0 9px #ff2929)}
-    .character-name{padding:5px 7px;border:3px solid white;border-radius:20px;background:#d51e2c;color:white;font-weight:1000;font-size:clamp(9px,2.3vw,16px);text-align:center;box-shadow:0 4px #8c1c26;white-space:nowrap}
-    .dashboard-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-    .dashboard-card{min-height:112px;padding:7px 3px;border:4px solid white;border-radius:22px;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;font-family:inherit;font-weight:1000;text-align:center;text-shadow:1px 2px #3339;box-shadow:0 6px #183e5d55,inset 0 3px 5px #fff8;cursor:pointer}
-    .dashboard-card:active{transform:translateY(4px);box-shadow:0 2px #183e5d55}
-    .card-art{font-size:clamp(27px,5vw,47px);line-height:1.12;white-space:nowrap}
-    .dashboard-card b{font-size:clamp(10px,1.9vw,17px);line-height:1.1}
-    .card-purple{background:linear-gradient(145deg,#d95bff,#7215d4)}.card-yellow{background:linear-gradient(145deg,#ffdf35,#f49a00)}.card-green{background:linear-gradient(145deg,#63e947,#079a42)}.card-blue{background:linear-gradient(145deg,#49d9ff,#126cc8)}.card-pink{background:linear-gradient(145deg,#ff78d5,#d72a92)}.card-cyan{background:linear-gradient(145deg,#53e9ef,#1489c8)}.card-orange{background:linear-gradient(145deg,#ffbd43,#e85b12)}
-    @keyframes mascot-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-    .dashboard-ground{position:relative;z-index:1;display:flex;justify-content:space-around;align-items:end;gap:3px;margin:16px -5px 0;padding:10px 0 5px;border-top:5px solid #4b9d32;background:linear-gradient(#78cb49,#429b37);font-size:clamp(26px,7vw,62px)}
-    .dashboard-ground span{filter:drop-shadow(0 3px 2px #0003);animation:mascot-bob 2.5s ease-in-out infinite}
-    .dashboard-ground span:nth-child(even){animation-delay:.4s}
-    .dashboard-settings{position:absolute;z-index:5;left:50%;top:30%;transform:translateX(-50%);width:min(290px,90%);padding:17px;border:4px solid white;border-radius:20px;background:#fff7d6;box-shadow:0 8px 25px #254b5b66;text-align:center}
-    .dashboard-settings button{margin:4px;padding:9px 12px;border:0;border-radius:12px;background:#398ed5;color:white;font-weight:bold}
-    @media(max-width:600px){.game-dashboard{padding:8px 5px 0;border-width:3px;border-radius:20px}.dashboard-top{grid-template-columns:38px 38px 1fr 52px;gap:3px;margin-bottom:12px}.round-control{width:36px;height:36px;font-size:19px;border-width:2px}.brand-title{font-size:clamp(24px,7vw,38px);padding:0 5px;border-width:3px}.brand-ribbon{font-size:9px;padding:3px 6px;border-width:2px}.achievement-control{border-width:2px}.achievement-control span{font-size:21px}.achievement-control small{font-size:7px}.dashboard-stage{grid-template-columns:53px 1fr 53px;gap:3px}.character-art{font-size:48px}.character-name{font-size:8px;padding:4px 4px;border-width:2px}.dashboard-menu{gap:5px}.dashboard-card{min-height:88px;border-width:3px;border-radius:15px;padding:4px 1px}.card-art{font-size:clamp(21px,6.5vw,32px)}.dashboard-card b{font-size:9px}.dashboard-ground{margin-top:13px;font-size:clamp(23px,7.5vw,40px)}}
-    @media(max-width:360px){.dashboard-stage{grid-template-columns:44px 1fr 44px}.character-art{font-size:40px}.character-name{font-size:7px}.dashboard-card{min-height:78px}.dashboard-menu{gap:3px}.dashboard-card b{font-size:8px}}
-
-.lesson-tabs{display:none}
-
-    .card-rainbow{background:linear-gradient(145deg,#ff83bd,#8754dc)}
-    .color-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:108px;border:0;border-radius:18px;background:#fff;box-shadow:0 5px 0 #0002;color:#26334a;font-weight:900;cursor:pointer}
-    .color-swatch{width:58px;height:58px;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 7px #0003;display:block}
-    .color-tile:active{transform:translateY(3px)}
-
   </style>
 </head>
 <body>
-  <header>
-    <h1>🌈 ORIGIN KIDS</h1>
-    <p>Belajar Huruf dan Angka Jadi Menyenangkan!</p>
-  </header>
-
   <main>
-    <section class="welcome">
-      <div class="mascot">🐻 🐰 🐥</div>
-      <h2>Halo, Adik Pintar!</h2>
-      <p>Tekan huruf atau angka untuk mendengarkan suaranya.</p>
-    </section>
-
-
-    
+    <!-- DASHBOARD MENU UTAMA -->
     <section class="game-dashboard" id="menuUtama">
       <div class="dashboard-top">
         <button class="round-control" onclick="bukaPengaturan()" aria-label="Pengaturan">⚙️</button>
@@ -187,36 +378,88 @@
           <div class="brand-title"><span>ORIGIN</span> <b>KIDS</b></div>
           <div class="brand-ribbon">⭐ Belajar Sambil Bermain ⭐</div>
         </div>
-        <button class="achievement-control" onclick="lihatPencapaian()"><span>🏆</span><small>Pencapaian</small></button>
+        <button class="achievement-control" onclick="lihatPencapaian()">
+          <span>🏆</span>
+          <small id="badgeBintang">0 Bintang</small>
+        </button>
       </div>
+
       <div class="dashboard-stage">
-        <div class="side-character"><div class="character-art">🤡</div><div class="character-name">Badut Timo</div></div>
-        <div class="dashboard-menu">
-          <button class="dashboard-card card-purple" onclick="bukaBagian('huruf')"><span class="card-art">🔤</span><b>Belajar<br>Huruf</b></button>
-          <button class="dashboard-card card-yellow" onclick="bukaBagian('huruf','angka')"><span class="card-art">🔢</span><b>Belajar<br>Angka</b></button>
-          <button class="dashboard-card card-green" onclick="bukaBagian('binatang')"><span class="card-art">🐱🐘🐔</span><b>Mengenal<br>Binatang</b></button>
-          <button class="dashboard-card card-rainbow" onclick="bukaBagian('warna')"><span class="card-art">🎨</span><b>Mengenal<br>Warna</b></button>
-          <button class="dashboard-card card-blue" onclick="bukaBagian('buah')"><span class="card-art">🍌🍎🥕</span><b>Buah &amp;<br>Sayuran</b></button>
-          <button class="dashboard-card card-pink" onclick="bukaBagian('kendaraan')"><span class="card-art">🚗🏍️🚆</span><b>Kendaraan</b></button>
-          <button class="dashboard-card card-cyan" onclick="bukaBagian('keluarga')"><span class="card-art">👨‍👩‍👧</span><b>Keluarga<br>dan Teman</b></button>
-          <button class="dashboard-card card-orange" onclick="bukaBagian('teman')"><span class="card-art">🧒👻🤡</span><b>Teman &amp;<br>Tokoh</b></button>
-          <button class="dashboard-card card-orange" onclick="bukaBagian('permainan')"><span class="card-art">🎮</span><b>Permainan<br>Edukatif</b></button>
+        <div class="side-character">
+          <div class="character-art">🤡</div>
+          <div class="character-name">Badut Timo</div>
         </div>
-        <div class="side-character ghost-character"><div class="character-art">👻</div><div class="character-name">Hantu Merah</div></div>
+
+        <div class="dashboard-menu">
+          <button class="dashboard-card card-purple" onclick="bukaBagian('huruf','huruf')">
+            <span class="card-art">🔤</span><b>Belajar<br>Huruf</b>
+          </button>
+          <button class="dashboard-card card-yellow" onclick="bukaBagian('huruf','angka')">
+            <span class="card-art">🔢</span><b>Belajar<br>Angka</b>
+          </button>
+          <button class="dashboard-card card-green" onclick="bukaBagian('binatang')">
+            <span class="card-art">🐱🐘🐔</span><b>Mengenal<br>Binatang</b>
+          </button>
+          <button class="dashboard-card card-rainbow" onclick="bukaBagian('warna')">
+            <span class="card-art">🎨</span><b>Mengenal<br>Warna</b>
+          </button>
+          <button class="dashboard-card card-blue" onclick="bukaBagian('buah')">
+            <span class="card-art">🍌🍎🥕</span><b>Buah &amp;<br>Sayuran</b>
+          </button>
+          <button class="dashboard-card card-pink" onclick="bukaBagian('kendaraan')">
+            <span class="card-art">🚗🏍️🚆</span><b>Kendaraan</b>
+          </button>
+          <button class="dashboard-card card-cyan" onclick="bukaBagian('keluarga')">
+            <span class="card-art">👨‍👩‍👧</span><b>Keluarga<br>&amp; Teman</b>
+          </button>
+          <button class="dashboard-card card-orange" onclick="bukaBagian('piano')">
+            <span class="card-art">🎹🎵</span><b>Main<br>Piano</b>
+          </button>
+          <button class="dashboard-card card-red" onclick="bukaBagian('permainan')">
+            <span class="card-art">🎮</span><b>Permainan<br>Edukatif</b>
+          </button>
+        </div>
+
+        <div class="side-character ghost-character">
+          <div class="character-art">👻</div>
+          <div class="character-name">Hantu Merah</div>
+        </div>
       </div>
-      <div class="dashboard-ground"><span>🐱</span><span>🐶</span><span>🐰</span><span>🐓</span><span>🐮</span><span>🐐</span><span>🦆</span><span>🐦</span></div>
-      <div class="dashboard-settings" id="panelPengaturan" hidden><b>⚙️ Pengaturan</b><p>Atur suara aplikasi.</p><button onclick="ubahSuara()">🔊 Nyalakan / Matikan Suara</button><button onclick="tutupPengaturan()">Tutup</button></div>
-      <div class="dashboard-settings" id="panelPencapaian" hidden><b>🏆 Pencapaian</b><p>Ayo mulai belajar dan kumpulkan bintang!</p><button onclick="tutupPencapaian()">Tutup</button></div>
+
+      <div class="dashboard-ground">
+        <span>🐱</span><span>🐶</span><span>🐰</span><span>🐓</span>
+        <span>🐮</span><span>🐐</span><span>🦆</span><span>🐦</span>
+      </div>
+
+      <!-- MODAL PENGATURAN -->
+      <div class="dashboard-settings" id="panelPengaturan" hidden>
+        <b>⚙️ Pengaturan</b>
+        <p>Atur suara aplikasi belajar.</p>
+        <button onclick="ubahSuara()">🔊 Nyalakan / Matikan Suara</button>
+        <button id="tombolInstall" onclick="pasangAplikasi()" hidden style="background:#35a853">📲 Instal Aplikasi</button>
+        <button style="background:#777" onclick="tutupPengaturan()">Tutup</button>
+      </div>
+
+      <!-- MODAL PENCAPAIAN -->
+      <div class="dashboard-settings" id="panelPencapaian" hidden>
+        <b>🏆 Pencapaian Adik</b>
+        <p id="teksPencapaian">Bintang terkumpul: 0 ⭐</p>
+        <button onclick="resetBintang()" style="background:#e75b61">Reset Skor</button>
+        <button style="background:#777" onclick="tutupPencapaian()">Tutup</button>
+      </div>
     </section>
 
-
+    <!-- TAB HURUF / ANGKA -->
     <nav class="tabs lesson-tabs" aria-label="Pilih pelajaran">
       <button class="tab huruf active" id="tabHuruf" onclick="pilihMode('huruf')">🔤 Belajar Huruf</button>
       <button class="tab angka" id="tabAngka" onclick="pilihMode('angka')">🔢 Belajar Angka</button>
     </nav>
 
+    <!-- BAGIAN HURUF & ANGKA -->
     <section class="panel lesson-section" id="bagian-huruf">
-      <div class="section-top"><button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button></div>
+      <div class="section-top">
+        <button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button>
+      </div>
       <h2 id="judul">Ayo Kenal Huruf!</h2>
       <div class="grid" id="isiGrid"></div>
       <div class="result" aria-live="polite">
@@ -225,14 +468,15 @@
         <button class="action" onclick="ulangiSuara()">🔊 Ulangi Suara</button>
       </div>
     </section>
-  </main>
 
-
-    <section class="panel lesson-section" id="bagian-keluarga" style="margin-top:20px">
-      <div class="section-top"><button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button></div>
+    <!-- BAGIAN KELUARGA -->
+    <section class="panel lesson-section" id="bagian-keluarga">
+      <div class="section-top">
+        <button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button>
+        <button class="back-button" onclick="bukaBagian('teman')">Teman &amp; Tokoh →</button>
+      </div>
       <h2>Kenalan dengan Keluarga!</h2>
-      <div style="text-align:center;margin:10px 0 14px"><button class="back-button" onclick="bukaBagian('teman')">Lihat Teman dan Tokoh →</button></div>
-      <p style="text-align:center;margin-top:-5px">Tekan gambar untuk mendengar nama mereka.</p>
+      <p style="text-align:center;margin-top:-4px">Tekan gambar untuk mendengar nama mereka.</p>
       <div class="grid" id="karakterGrid"></div>
       <div class="result" aria-live="polite">
         <div class="big" id="namaKarakter">👋</div>
@@ -240,11 +484,28 @@
       </div>
     </section>
 
+    <!-- BAGIAN TEMAN & TOKOH -->
+    <section class="panel lesson-section" id="bagian-teman">
+      <div class="section-top">
+        <button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button>
+        <button class="back-button" onclick="bukaBagian('keluarga')">← Keluarga</button>
+      </div>
+      <h2>Kenali Teman dan Tokoh</h2>
+      <p style="text-align:center;margin-top:-4px">Tekan nama untuk mendengarkan penyebutannya.</p>
+      <div class="grid" id="temanGrid"></div>
+      <div class="result" aria-live="polite">
+        <div class="big" id="gambarTeman">🧒</div>
+        <p id="namaTeman">Pilih teman.</p>
+      </div>
+    </section>
 
-    <section class="panel lesson-section" id="bagian-kendaraan" style="margin-top:20px">
-      <div class="section-top"><button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button></div>
+    <!-- BAGIAN KENDARAAN -->
+    <section class="panel lesson-section" id="bagian-kendaraan">
+      <div class="section-top">
+        <button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button>
+      </div>
       <h2>Kenali Kendaraan</h2>
-      <p style="text-align:center;margin-top:-5px">Tekan gambar kendaraan untuk mendengar namanya.</p>
+      <p style="text-align:center;margin-top:-4px">Tekan gambar kendaraan untuk mendengar namanya.</p>
       <div class="vehicle-grid" id="kendaraanGrid"></div>
       <div class="result" aria-live="polite">
         <div class="big" id="gambarKendaraan">🚜</div>
@@ -252,23 +513,13 @@
       </div>
     </section>
 
-
-    <section class="panel lesson-section" id="bagian-teman" style="margin-top:20px">
-      <div class="section-top"><button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button></div>
-      <h2>Kenali Teman dan Tokoh</h2>
-      <div style="text-align:center;margin:10px 0 14px"><button class="back-button" onclick="bukaBagian('keluarga')">← Kembali ke Keluarga</button></div>
-      <p style="text-align:center;margin-top:-5px">Tekan nama untuk mendengarkan penyebutannya.</p>
-      <div class="grid" id="temanGrid"></div>
-      <div class="result" aria-live="polite">
-        <div class="big" id="gambarTeman">🧒</div>
-        <p id="namaTeman">Pilih teman.</p>
+    <!-- BAGIAN BINATANG -->
+    <section class="panel lesson-section" id="bagian-binatang">
+      <div class="section-top">
+        <button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button>
       </div>
-    </section>
-\n
-    <section class="panel lesson-section" id="bagian-binatang" style="margin-top:20px">
-      <div class="section-top"><button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button></div>
       <h2>Kenali Binatang di Sekitar Kita</h2>
-      <p style="text-align:center;margin-top:-5px">Tekan gambar binatang untuk mendengar namanya.</p>
+      <p style="text-align:center;margin-top:-4px">Tekan gambar binatang untuk mendengar namanya.</p>
       <div class="grid" id="binatangGrid"></div>
       <div class="result" aria-live="polite">
         <div class="big" id="gambarBinatang">🐱</div>
@@ -276,45 +527,90 @@
       </div>
     </section>
 
-    <section class="panel lesson-section" id="bagian-tokoh" style="margin-top:20px">
-      <div class="section-top"><button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button></div>
-      <h2>Tokoh Istimewa</h2>
-      <p style="text-align:center;margin-top:-5px">Tekan gambar untuk mendengar namanya.</p>
-      <div class="grid" id="tokohGrid"></div>
-      <div class="result" aria-live="polite">
-        <div class="big" id="gambarTokoh">🤡</div>
-        <p id="namaTokoh">Pilih tokoh.</p>
+    <!-- BAGIAN BUAH & SAYURAN -->
+    <section class="panel lesson-section" id="bagian-buah">
+      <div class="section-top">
+        <button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button>
       </div>
-    </section>
-
-
-    <section class="panel lesson-section" id="bagian-buah" style="margin-top:20px">
-      <div class="section-top"><button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button></div>
-      <h2>Buah dan Sayuran</h2><p style="text-align:center">Tekan gambar untuk mendengarkan namanya.</p>
+      <h2>Buah dan Sayuran</h2>
+      <p style="text-align:center;margin-top:-4px">Tekan gambar untuk mendengarkan namanya.</p>
       <div class="grid" id="buahGrid"></div>
-      <div class="result"><div class="big" id="gambarBuah">🍎</div><p id="namaBuah">Pilih buah atau sayuran.</p></div>
-    </section>
-    <section class="panel lesson-section" id="bagian-permainan" style="margin-top:20px">
-      <div class="section-top"><button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button></div>
-      <h2>Permainan Edukatif</h2><p style="text-align:center">Pilih permainan untuk mulai belajar.</p>
-      <div class="grid">
-        <button class="tile" onclick="mainTebakHuruf()">🔤<small>Tebak Huruf</small></button>
-        <button class="tile" onclick="mainHitung()">⭐<small>Hitung Benda</small></button>
+      <div class="result" aria-live="polite">
+        <div class="big" id="gambarBuah">🍎</div>
+        <p id="namaBuah">Pilih buah atau sayuran.</p>
       </div>
-      <div class="result"><div class="big" id="gameVisual">⭐</div><p id="gameTeks">Ayo bermain sambil belajar!</p></div>
     </section>
 
-
-    <section class="panel lesson-section" id="bagian-warna" style="margin-top:20px">
-      <div class="section-top"><button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button></div>
+    <!-- BAGIAN WARNA -->
+    <section class="panel lesson-section" id="bagian-warna">
+      <div class="section-top">
+        <button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button>
+      </div>
       <h2>Mengenal Warna</h2>
-      <p style="text-align:center">Tekan lingkaran warna untuk mendengar namanya.</p>
+      <p style="text-align:center;margin-top:-4px">Tekan lingkaran warna untuk mendengar namanya.</p>
       <div class="grid" id="warnaGrid"></div>
       <div class="result" aria-live="polite">
-        <div class="big" id="contohWarna" style="font-size:76px;color:#e53935">🔴</div>
+        <div class="big" id="contohWarna" style="font-size:64px">🔴</div>
         <p id="namaWarna">Pilih warna.</p>
       </div>
     </section>
+
+    <!-- BAGIAN PIANO CERIA -->
+    <section class="panel lesson-section" id="bagian-piano">
+      <div class="section-top">
+        <button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button>
+        <button class="back-button" id="toggleSuaraNot" onclick="ubahModeNot()">🗣️ Sebut Nada: ON</button>
+      </div>
+      <h2>🎹 Piano Ceria ORIGIN KIDS</h2>
+      <p style="text-align:center;margin-top:-4px">Tekan tuts warna-warni atau dengarkan contoh lagu anak!</p>
+
+      <div class="piano-songs">
+        <button class="song-btn" onclick="putarLagu('cicak')">🦎 Cicak di Dinding</button>
+        <button class="song-btn" onclick="putarLagu('balonku')">🎈 Balonku</button>
+        <button class="song-btn" onclick="putarLagu('bintang')">⭐ Bintang Kecil</button>
+        <button class="song-btn stop-btn" onclick="hentikanLagu()">⏹️ Stop</button>
+      </div>
+
+      <div class="piano-body">
+        <div class="piano-keys" id="pianoKeys">
+          <div class="black-keys-deco" aria-hidden="true">
+            <div class="black-key-slot"><div class="black-key-cap"></div></div>
+            <div class="black-key-slot"><div class="black-key-cap"></div></div>
+            <div class="black-key-slot"></div>
+            <div class="black-key-slot"><div class="black-key-cap"></div></div>
+            <div class="black-key-slot"><div class="black-key-cap"></div></div>
+            <div class="black-key-slot"><div class="black-key-cap"></div></div>
+            <div class="black-key-slot"></div>
+            <div class="black-key-slot"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="big" id="notVisual">🎵</div>
+        <p id="notTeks">Ayo mainkan musikmu!</p>
+      </div>
+    </section>
+
+    <!-- BAGIAN PERMAINAN EDUKATIF -->
+    <section class="panel lesson-section" id="bagian-permainan">
+      <div class="section-top">
+        <button class="back-button" onclick="tampilkanMenu()">← Menu Utama</button>
+        <span style="font-weight:900;color:#d98200" id="skorGame">⭐ 0</span>
+      </div>
+      <h2>Permainan Edukatif</h2>
+      <p style="text-align:center;margin-top:-4px">Pilih mode permainan untuk mengumpulkan bintang!</p>
+      <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+        <button class="tile" onclick="mainTebakHuruf()">🔤<small>Tebak Huruf</small></button>
+        <button class="tile" onclick="mainHitung()">⭐<small>Hitung Benda</small></button>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="big" id="gameVisual">🎮</div>
+        <p id="gameTeks">Tekan tombol di atas untuk mulai bermain!</p>
+        <div class="quiz-options" id="pilihanKuis"></div>
+      </div>
+    </section>
+  </main>
 
   <footer>ORIGIN KIDS • Belajar sambil bermain ❤️</footer>
 
@@ -337,29 +633,76 @@
 
     let mode = "huruf";
     let teksTerakhir = "A, A untuk Ayam";
+    let suaraAktif = true;
+    let sebutNotPiano = true;
+    let totalBintang = Number(localStorage.getItem("originKidsBintang") || 0);
+    let deferredInstallPrompt = null;
 
-    function bicara(teks) {
+    /* ================= PWA INSTALL PROMPT ================= */
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btnInstall = document.getElementById("tombolInstall");
+      if (btnInstall) btnInstall.hidden = false;
+    });
+
+    async function pasangAplikasi() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById("tombolInstall").hidden = true;
+    }
+
+    function perbaruiBintang(tambah = 0) {
+      totalBintang += tambah;
+      localStorage.setItem("originKidsBintang", totalBintang);
+      document.getElementById("badgeBintang").textContent = totalBintang + " Bintang";
+      document.getElementById("skorGame").textContent = "⭐ " + totalBintang;
+      document.getElementById("teksPencapaian").textContent = "Bintang terkumpul: " + totalBintang + " ⭐";
+    }
+    perbaruiBintang(0);
+
+    function resetBintang() {
+      totalBintang = 0;
+      perbaruiBintang(0);
+    }
+
+    function bicara(teks, pitch = 1.08, rate = 0.82) {
       teksTerakhir = teks;
-      if (typeof suaraAktif !== 'undefined' && !suaraAktif) return;
-      if (!("speechSynthesis" in window)) {
-        document.getElementById("keterangan").textContent =
-          "Maaf, fitur suara tidak didukung oleh browser ini.";
-        return;
-      }
+      if (!suaraAktif) return;
+      if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       const suara = new SpeechSynthesisUtterance(teks);
       suara.lang = "id-ID";
-      suara.rate = 0.82;
-      suara.pitch = 1.08;
+      suara.rate = rate;
+      suara.pitch = pitch;
       window.speechSynthesis.speak(suara);
     }
+
+    function ubahSuara() {
+      suaraAktif = !suaraAktif;
+      document.getElementById("tombolSuara").textContent = suaraAktif ? "🔊" : "🔇";
+      if (!suaraAktif && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function bukaPengaturan() {
+      document.getElementById("panelPengaturan").hidden = false;
+      document.getElementById("panelPencapaian").hidden = true;
+    }
+    function tutupPengaturan() { document.getElementById("panelPengaturan").hidden = true; }
+    function lihatPencapaian() {
+      perbaruiBintang(0);
+      document.getElementById("panelPencapaian").hidden = false;
+      document.getElementById("panelPengaturan").hidden = true;
+    }
+    function tutupPencapaian() { document.getElementById("panelPencapaian").hidden = true; }
 
     function pilihMode(pilihan) {
       mode = pilihan;
       document.getElementById("tabHuruf").classList.toggle("active", mode === "huruf");
       document.getElementById("tabAngka").classList.toggle("active", mode === "angka");
-      document.getElementById("judul").textContent =
-        mode === "huruf" ? "Ayo Kenal Huruf!" : "Ayo Berhitung!";
+      document.getElementById("judul").textContent = mode === "huruf" ? "Ayo Kenal Huruf!" : "Ayo Berhitung!";
       document.getElementById("pilihan").textContent = mode === "huruf" ? "A" : "1";
       document.getElementById("keterangan").textContent =
         "Tekan salah satu " + (mode === "huruf" ? "huruf" : "angka") + " untuk mendengar suaranya.";
@@ -376,7 +719,6 @@
         const tombol = document.createElement("button");
         tombol.className = "tile";
         tombol.innerHTML = mode === "huruf" ? nilai : nilai + "<small>" + nama + "</small>";
-        tombol.setAttribute("aria-label", mode === "huruf" ? "Huruf " + nilai : "Angka " + nilai);
         tombol.addEventListener("click", () => {
           const kalimat = mode === "huruf"
             ? nilai + ". " + nilai + " untuk " + contoh[nilai] + "."
@@ -392,8 +734,6 @@
 
     function ulangiSuara() { bicara(teksTerakhir); }
 
-    buatTombol();
-
     const karakter = [
       ["👧","Neneng Kalisa"], ["👦","Ade Iban"],
       ["👨","Ayah Dani"], ["👩","Ibu Linda"],
@@ -402,7 +742,6 @@
       ["👨","Om Toyo"], ["👧","Aca"],
       ["👧","Ani"], ["👵","Nin Gomes"]
     ];
-
     function buatKarakter() {
       const grid = document.getElementById("karakterGrid");
       karakter.forEach(([gambar, nama]) => {
@@ -410,7 +749,6 @@
         tombol.className = "tile";
         tombol.style.fontSize = "38px";
         tombol.innerHTML = gambar + "<small>" + nama + "</small>";
-        tombol.setAttribute("aria-label", "Kenalan dengan " + nama);
         tombol.addEventListener("click", () => {
           document.getElementById("namaKarakter").textContent = gambar;
           document.getElementById("sapaKarakter").textContent = nama;
@@ -419,17 +757,35 @@
         grid.appendChild(tombol);
       });
     }
-    buatKarakter();
+
+    const temanTeman = [
+      ["🧒", "Zapran"], ["👧", "Zipa"], ["👧", "Moza"],
+      ["👧", "Cyla"], ["👧", "Vira"], ["👦", "Baim"],
+      ["👦", "Ma'ul"], ["👻", "Hantu Merah"], ["🤡", "Badut Timo"]
+    ];
+    function buatTeman() {
+      const grid = document.getElementById("temanGrid");
+      temanTeman.forEach(([gambar, nama]) => {
+        const tombol = document.createElement("button");
+        tombol.className = "tile";
+        tombol.innerHTML = gambar + "<small>" + nama + "</small>";
+        tombol.addEventListener("click", () => {
+          document.getElementById("gambarTeman").textContent = gambar;
+          document.getElementById("namaTeman").textContent = nama;
+          bicara(nama, 1.45, 0.88);
+        });
+        grid.appendChild(tombol);
+      });
+    }
 
     const kendaraan = [
       ["🚜","Ekskavator"],["✈️","Pesawat terbang"],["🏍️","Motor"],
       ["🚗","Mobil"],["🚢","Kapal laut"],["🛺","Becak"],
       ["🚲","Sepeda"],["🚆","Kereta api"],["🚌","Bus"]
     ];
-
     function buatKendaraan() {
       const grid = document.getElementById("kendaraanGrid");
-      kendaraan.forEach(([gambar,nama]) => {
+      kendaraan.forEach(([gambar, nama]) => {
         const tombol = document.createElement("button");
         tombol.className = "vehicle-card";
         if (nama === "Kereta api") {
@@ -437,10 +793,8 @@
         } else if (nama === "Ekskavator") {
           tombol.innerHTML = '<span class="vehicle-picture excavator-picture">🚜</span><span>' + nama + '</span><div class="project-scene">🚧 🪨 🟫 🪨</div>';
         } else {
-          tombol.innerHTML = '<span class="vehicle-picture">' + gambar +
-            '</span><span>' + nama + '</span>';
+          tombol.innerHTML = '<span class="vehicle-picture">' + gambar + '</span><span>' + nama + '</span>';
         }
-        tombol.setAttribute("aria-label", nama);
         tombol.addEventListener("click", () => {
           document.getElementById("gambarKendaraan").textContent = gambar;
           document.getElementById("namaKendaraan").textContent = nama;
@@ -449,48 +803,6 @@
         grid.appendChild(tombol);
       });
     }
-    buatKendaraan();
-
-    // Daftar teman-teman ORIGIN KIDS
-    const temanTeman = [
-      ["🧒", "Zapran"], ["👧", "Zipa"], ["👧", "Moza"],
-      ["👧", "Cyla"], ["👧", "Vira"], ["👦", "Baim"],
-      ["👦", "Ma'ul"], ["👻", "Hantu Merah"], ["🤡", "Badut Timo"]
-    ];
-
-    function bicaraSuaraAnak(teks) {
-      if (!("speechSynthesis" in window)) {
-        document.getElementById("namaTeman").textContent =
-          "Suara tidak didukung di browser ini.";
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const ucapan = new SpeechSynthesisUtterance(teks);
-      ucapan.lang = "id-ID";
-      ucapan.rate = 0.88;
-      ucapan.pitch = 1.5;
-      window.speechSynthesis.speak(ucapan);
-    }
-
-    function buatTeman() {
-      const grid = document.getElementById("temanGrid");
-      if (!grid) return;
-      grid.innerHTML = "";
-      temanTeman.forEach(([gambar, nama]) => {
-        const tombol = document.createElement("button");
-        tombol.className = "tile";
-        tombol.type = "button";
-        tombol.innerHTML = gambar + "<small>" + nama + "</small>";
-        tombol.setAttribute("aria-label", nama);
-        tombol.addEventListener("click", () => {
-          document.getElementById("gambarTeman").textContent = gambar;
-          document.getElementById("namaTeman").textContent = nama;
-          bicaraSuaraAnak(nama);
-        });
-        grid.appendChild(tombol);
-      });
-    }
-    buatTeman();
 
     const daftarBinatang = [
       ["🐱","Kucing"],["🐶","Anjing"],["🐰","Kelinci"],
@@ -498,14 +810,11 @@
       ["🐦","Burung"],["🐟","Ikan"],["🦆","Bebek"],
       ["🐢","Kura-kura"],["🦋","Kupu-kupu"],["🐸","Katak"]
     ];
-
     function buatBinatang() {
       const grid = document.getElementById("binatangGrid");
-      if (!grid || grid.children.length) return;
-      daftarBinatang.forEach(([gambar,nama]) => {
+      daftarBinatang.forEach(([gambar, nama]) => {
         const tombol = document.createElement("button");
         tombol.className = "tile";
-        tombol.type = "button";
         tombol.innerHTML = gambar + "<small>" + nama + "</small>";
         tombol.addEventListener("click", () => {
           document.getElementById("gambarBinatang").textContent = gambar;
@@ -516,42 +825,26 @@
       });
     }
 
-    const tokohIstimewa = [["🤡","Badut Timo"],["👻","Hantu Merah"]];
-
-    function buatTokoh() {
-      const grid = document.getElementById("tokohGrid");
-      if (!grid || grid.children.length) return;
-      tokohIstimewa.forEach(([gambar,nama]) => {
-        const tombol = document.createElement("button");
-        tombol.className = "tile";
-        tombol.type = "button";
-        tombol.innerHTML = gambar + "<small>" + nama + "</small>";
-        tombol.addEventListener("click", () => {
-          document.getElementById("gambarTokoh").textContent = gambar;
-          document.getElementById("namaTokoh").textContent = nama;
-          bicara(nama + ".");
-        });
-        grid.appendChild(tombol);
+    const buahSayur = [
+      ["🍌","Pisang"],["🍎","Apel"],["🍊","Jeruk"],["🍇","Anggur"],
+      ["🍉","Semangka"],["🍓","Stroberi"],["🥭","Mangga"],["🍍","Nanas"],
+      ["🥕","Wortel"],["🥦","Brokoli"],["🍅","Tomat"],["🥒","Mentimun"]
+    ];
+    function buatBuah() {
+      const g = document.getElementById("buahGrid");
+      if (g.children.length) return;
+      buahSayur.forEach(([e, n]) => {
+        const b = document.createElement("button");
+        b.className = "tile";
+        b.innerHTML = e + "<small>" + n + "</small>";
+        b.onclick = () => {
+          document.getElementById("gambarBuah").textContent = e;
+          document.getElementById("namaBuah").textContent = n;
+          bicara(n + ".");
+        };
+        g.appendChild(b);
       });
     }
-
-    buatBinatang();
-    buatTokoh();
-
-
-
-    let suaraAktif = true;
-    function ubahSuara(){suaraAktif=!suaraAktif;document.getElementById("tombolSuara").textContent=suaraAktif?"🔊":"🔇";if(!suaraAktif&&"speechSynthesis"in window)speechSynthesis.cancel();}
-    function bukaPengaturan(){document.getElementById("panelPengaturan").hidden=false;document.getElementById("panelPencapaian").hidden=true;}
-    function tutupPengaturan(){document.getElementById("panelPengaturan").hidden=true;}
-    function lihatPencapaian(){document.getElementById("panelPencapaian").hidden=false;document.getElementById("panelPengaturan").hidden=true;}
-    function tutupPencapaian(){document.getElementById("panelPencapaian").hidden=true;}
-    const buahSayur=[["🍌","Pisang"],["🍎","Apel"],["🍊","Jeruk"],["🍇","Anggur"],["🍉","Semangka"],["🍓","Stroberi"],["🥭","Mangga"],["🍍","Nanas"],["🥕","Wortel"],["🥦","Brokoli"],["🍅","Tomat"],["🥒","Mentimun"]];
-    function buatBuah(){const g=document.getElementById("buahGrid");if(!g||g.children.length)return;buahSayur.forEach(([e,n])=>{const b=document.createElement("button");b.className="tile";b.innerHTML=e+"<small>"+n+"</small>";b.onclick=()=>{document.getElementById("gambarBuah").textContent=e;document.getElementById("namaBuah").textContent=n;if(suaraAktif)bicara(n+".");};g.appendChild(b);});}
-    function mainTebakHuruf(){const h="ABCDEFGHIJKLMNOPQRSTUVWXYZ"[Math.floor(Math.random()*26)];document.getElementById("gameVisual").textContent=h;document.getElementById("gameTeks").textContent="Cari huruf "+h+"!";if(suaraAktif)bicara("Cari huruf "+h);}
-    function mainHitung(){const n=Math.floor(Math.random()*5)+1;document.getElementById("gameVisual").textContent="⭐".repeat(n);document.getElementById("gameTeks").textContent="Ada "+n+" bintang. Ayo hitung!";if(suaraAktif)bicara("Ada "+n+" bintang");}
-
-
 
     const daftarWarna = [
       ["Merah","#e53935","🔴"],["Biru","#2585df","🔵"],
@@ -561,57 +854,240 @@
       ["Hitam","#222222","⚫"],["Putih","#ffffff","⚪"],
       ["Abu-abu","#9e9e9e","🩶"]
     ];
-    function buatWarna(){
-      const grid=document.getElementById("warnaGrid");
-      if(!grid || grid.children.length) return;
-      daftarWarna.forEach(([nama,kode,emoji])=>{
-        const tombol=document.createElement("button");
-        tombol.type="button";
-        tombol.className="color-tile";
-        tombol.innerHTML='<span class="color-swatch" style="background:'+kode+'"></span><span>'+nama+'</span>';
-        tombol.setAttribute("aria-label","Warna "+nama);
-        tombol.addEventListener("click",()=>{
-          document.getElementById("contohWarna").textContent=emoji;
-          document.getElementById("contohWarna").style.color=kode;
-          document.getElementById("namaWarna").textContent="Warna "+nama;
-          if(suaraAktif) bicara(nama+".");
+    function buatWarna() {
+      const grid = document.getElementById("warnaGrid");
+      if (grid.children.length) return;
+      daftarWarna.forEach(([nama, kode, emoji]) => {
+        const tombol = document.createElement("button");
+        tombol.className = "color-tile";
+        tombol.innerHTML = '<span class="color-swatch" style="background:' + kode + '"></span><span>' + nama + '</span>';
+        tombol.addEventListener("click", () => {
+          document.getElementById("contohWarna").textContent = emoji;
+          document.getElementById("namaWarna").textContent = "Warna " + nama;
+          bicara(nama + ".");
         });
         grid.appendChild(tombol);
       });
     }
 
-    function tampilkanMenu(){
-      document.getElementById("menuUtama").style.display="block";
-      document.querySelectorAll(".lesson-section").forEach(el=>el.style.display="none");
-      document.querySelector(".lesson-tabs").style.display="none";
-      window.scrollTo({top:0,behavior:"smooth"});
-    }
-    function bukaBagian(nama,modeAwal){
-      document.getElementById("menuUtama").style.display="none";
-      document.querySelectorAll(".lesson-section").forEach(el=>el.style.display="none");
-      document.querySelector(".lesson-tabs").style.display=nama==="huruf"?"flex":"none";
-      const bagian=document.getElementById("bagian-"+nama);
-      if(bagian)bagian.style.display="block";
-      if(nama==="huruf")pilihMode(modeAwal==="angka"?"angka":"huruf");
-      if(nama==="buah")buatBuah();
-      if(nama==="warna")buatWarna();
-      window.scrollTo({top:0,behavior:"smooth"});
-    }
-    tampilkanMenu();
-  </script>
-</body>
-  </script>
+    /* ================= PIANO WEB AUDIO API ================= */
+    const notPiano = [
+      { id: "do",  nama: "Do",  angka: "1", freq: 261.63, cls: "key-do" },
+      { id: "re",  nama: "Re",  angka: "2", freq: 293.66, cls: "key-re" },
+      { id: "mi",  nama: "Mi",  angka: "3", freq: 329.63, cls: "key-mi" },
+      { id: "fa",  nama: "Fa",  angka: "4", freq: 349.23, cls: "key-fa" },
+      { id: "sol", nama: "Sol", angka: "5", freq: 392.00, cls: "key-sol" },
+      { id: "la",  nama: "La",  angka: "6", freq: 440.00, cls: "key-la" },
+      { id: "si",  nama: "Si",  angka: "7", freq: 493.88, cls: "key-si" },
+      { id: "do2", nama: "Do'", angka: "1̇", freq: 523.25, cls: "key-do2" }
+    ];
 
-  <script>
+    let audioCtx = null;
+    let timerLagu = [];
+
+    function bunyikanNada(freq, durasi = 0.55) {
+      if (!suaraAktif) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const harmonic = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+
+      harmonic.type = "sine";
+      harmonic.frequency.setValueAtTime(freq * 2, now);
+
+      const harmGain = audioCtx.createGain();
+      harmGain.gain.setValueAtTime(0.18, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.45, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + durasi);
+
+      osc.connect(gain);
+      harmonic.connect(harmGain);
+      harmGain.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      harmonic.start(now);
+      osc.stop(now + durasi);
+      harmonic.stop(now + durasi);
+    }
+
+    function ubahModeNot() {
+      sebutNotPiano = !sebutNotPiano;
+      document.getElementById("toggleSuaraNot").textContent =
+        sebutNotPiano ? "🗣️ Sebut Nada: ON" : "🗣️ Sebut Nada: OFF";
+    }
+
+    function tekanTutsPiano(notObj, dariLagu = false) {
+      bunyikanNada(notObj.freq, dariLagu ? 0.45 : 0.65);
+      document.getElementById("notVisual").textContent = "🎵 " + notObj.nama + " (" + notObj.angka + ")";
+      document.getElementById("notTeks").textContent = "Nada " + notObj.nama;
+
+      const el = document.getElementById("tuts-" + notObj.id);
+      if (el) {
+        el.classList.add("pressed");
+        setTimeout(() => el.classList.remove("pressed"), 220);
+      }
+
+      if (!dariLagu && sebutNotPiano && suaraAktif) {
+        bicara(notObj.nama, 1.25, 0.95);
+      }
+    }
+
+    function buatPiano() {
+      const wadah = document.getElementById("pianoKeys");
+      if (wadah.querySelector(".piano-key")) return;
+      notPiano.forEach(notObj => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "tuts-" + notObj.id;
+        btn.className = "piano-key " + notObj.cls;
+        btn.innerHTML = "<span>" + notObj.angka + "</span>" + notObj.nama;
+        btn.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          hentikanLagu();
+          tekanTutsPiano(notObj, false);
+        });
+        wadah.appendChild(btn);
+      });
+    }
+
+    const daftarLagu = {
+      cicak: [
+        ["sol",0],["mi",350],["sol",700],["mi",1050],["fa",1400],["sol",1750],["mi",2100],
+        ["fa",2700],["re",3050],["fa",3400],["la",3750],["sol",4100],["fa",4450],["mi",4800]
+      ],
+      balonku: [
+        ["mi",0],["fa",350],["sol",700],["do2",1050],["sol",1550],["mi",1900],["sol",2250],
+        ["re",2850],["mi",3200],["fa",3550],["re",3900],["sol",4250],["fa",4600],["mi",4950]
+      ],
+      bintang: [
+        ["do",0],["do",400],["sol",800],["sol",1200],["la",1600],["la",2000],["sol",2400],
+        ["fa",3100],["fa",3500],["mi",3900],["mi",4300],["re",4700],["re",5100],["do",5500]
+      ]
+    };
+
+    function hentikanLagu() {
+      timerLagu.forEach(id => clearTimeout(id));
+      timerLagu = [];
+    }
+
+    function putarLagu(judul) {
+      hentikanLagu();
+      const urutan = daftarLagu[judul];
+      if (!urutan) return;
+      urutan.forEach(([idNot, waktu]) => {
+        const t = setTimeout(() => {
+          const notObj = notPiano.find(n => n.id === idNot);
+          if (notObj) tekanTutsPiano(notObj, true);
+        }, waktu);
+        timerLagu.push(t);
+      });
+    }
+
+    /* ================= PERMAINAN EDUKATIF INTERAKTIF ================= */
+    function tampilkanOpsiKuis(opsi, jawabanBenar, ulangiFungsi) {
+      const wadah = document.getElementById("pilihanKuis");
+      wadah.innerHTML = "";
+      opsi.sort(() => Math.random() - 0.5).forEach(pilihan => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-btn";
+        btn.textContent = pilihan;
+        btn.onclick = () => {
+          if (pilihan === jawabanBenar) {
+            perbaruiBintang(1);
+            document.getElementById("gameVisual").textContent = "🎉⭐";
+            document.getElementById("gameTeks").textContent = "Hebat! Jawabannya benar!";
+            bicara("Hebat! Jawabannya benar!");
+            wadah.innerHTML = "";
+            setTimeout(ulangiFungsi, 1600);
+          } else {
+            document.getElementById("gameTeks").textContent = "Ups, coba pilih yang lain ya!";
+            bicara("Ayo coba lagi!");
+          }
+        };
+        wadah.appendChild(btn);
+      });
+    }
+
+    function mainTebakHuruf() {
+      const target = huruf[Math.floor(Math.random() * huruf.length)];
+      document.getElementById("gameVisual").textContent = "🔊";
+      document.getElementById("gameTeks").textContent = "Dengarkan suaranya, mana huruf " + target + "?";
+      bicara("Cari huruf " + target);
+
+      const opsi = [target];
+      while (opsi.length < 3) {
+        const acak = huruf[Math.floor(Math.random() * huruf.length)];
+        if (!opsi.includes(acak)) opsi.push(acak);
+      }
+      tampilkanOpsiKuis(opsi, target, mainTebakHuruf);
+    }
+
+    function mainHitung() {
+      const jumlah = Math.floor(Math.random() * 5) + 1;
+      const ikon = ["⭐", "🍎", "🐱", "🚗", "🎈"][Math.floor(Math.random() * 5)];
+      document.getElementById("gameVisual").textContent = ikon.repeat(jumlah);
+      document.getElementById("gameTeks").textContent = "Ada berapa gambar di atas?";
+      bicara("Ada berapa gambar di atas? Ayo hitung!");
+
+      const opsi = [String(jumlah)];
+      while (opsi.length < 3) {
+        const acak = String(Math.floor(Math.random() * 5) + 1);
+        if (!opsi.includes(acak)) opsi.push(acak);
+      }
+      tampilkanOpsiKuis(opsi, String(jumlah), mainHitung);
+    }
+
+    /* ================= NAVIGASI HALAMAN ================= */
+    function tampilkanMenu() {
+      hentikanLagu();
+      document.getElementById("menuUtama").style.display = "flex";
+      document.querySelectorAll(".lesson-section").forEach(el => el.style.display = "none");
+      document.querySelector(".lesson-tabs").style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function bukaBagian(nama, modeAwal) {
+      hentikanLagu();
+      document.getElementById("menuUtama").style.display = "none";
+      document.querySelectorAll(".lesson-section").forEach(el => el.style.display = "none");
+      document.querySelector(".lesson-tabs").style.display = nama === "huruf" ? "flex" : "none";
+      const bagian = document.getElementById("bagian-" + nama);
+      if (bagian) bagian.style.display = "block";
+      if (nama === "huruf") pilihMode(modeAwal === "angka" ? "angka" : "huruf");
+      if (nama === "buah") buatBuah();
+      if (nama === "warna") buatWarna();
+      if (nama === "piano") buatPiano();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Inisialisasi awal
+    buatTombol();
+    buatKarakter();
+    buatTeman();
+    buatKendaraan();
+    buatBinatang();
+    tampilkanMenu();
+
+    // Registrasi Service Worker PWA
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js")
-          .then(() => console.log("ORIGIN KIDS siap"))
-          .catch(error => console.error(error));
+        navigator.serviceWorker
+          .register("./service-worker.js")
+          .then((reg) => console.log("ORIGIN KIDS PWA aktif:", reg.scope))
+          .catch((error) => console.error("Gagal mendaftarkan Service Worker:", error));
       });
     }
   </script>
 </body>
 </html>
-
-

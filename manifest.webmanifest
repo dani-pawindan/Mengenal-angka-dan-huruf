@@ -1,16 +1,15 @@
-
 {
-  "id": "./",
-  "name": "ORIGIN KIDS - Belajar Huruf dan Angka",
+  "name": "ORIGIN KIDS - Belajar Sambil Bermain",
   "short_name": "ORIGIN KIDS",
-  "description": "Belajar huruf, angka, keluarga, teman, dan kendaraan dengan suara bahasa Indonesia.",
-  "lang": "id-ID",
-  "start_url": "./",
+  "description": "Aplikasi belajar anak mengenal huruf, angka, warna, binatang, buah, kendaraan, keluarga, teman, dan main piano.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#fff4bd",
-  "theme_color": "#ffcf4a",
+  "orientation": "portrait-primary",
+  "background_color": "#68cfff",
+  "theme_color": "#68cfff",
+  "lang": "id-ID",
+  "categories": ["education", "kids", "games"],
   "icons": [
     {
       "src": "./icon-192%20(4).png",
@@ -19,10 +18,10 @@
       "purpose": "any"
     },
     {
-      "src": "./icon-512%20(5).png",
-      "sizes": "512x512",
+      "src": "./icon-192%20(4).png",
+      "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "maskable"
     }
   ]
 }
